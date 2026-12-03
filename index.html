@@ -361,7 +361,7 @@
     <div class="inner">
       <div class="row1">
         <h1>Chuleta Entorno-Nvim · DWEC</h1>
-        <span class="tag">entorno-nvim v1.2.2 · act. 15-11-2026</span>
+        <span class="tag">IfuruCode v1.3.4 · act. 02-12-2026</span>
       </div>
       <div class="controls">
         <div class="searchbox">
@@ -395,7 +395,20 @@
       <div><p class="k"><kbd>Ctrl+a</kbd> <span class="then">y</span> <kbd>Espacio</kbd></p><p class="action">Ctrl+a manda en tmux (los paneles). Espacio manda en Neovim (el editor), en modo normal.</p></div>
     </div>
     <details class="news">
-      <summary>Novedades del entorno (última: v1.2.2, 15-11-2026)</summary>
+      <summary>Novedades del entorno (última: v1.3.4, 02-12-2026)</summary>
+      <h3>v1.3 · 28-11 a 02-12-2026</h3>
+      <ul>
+        <li>El entorno se llama ahora <strong>IfuruCode</strong>. Los comandos (<code class="inline">entorno-dev</code>, <code class="inline">:IFL</code>…) siguen igual.</li>
+        <li><strong>Prettier</strong> al guardar en JS, TS, JSX, TSX, HTML, CSS y JSON: el mismo formato que VS Code. Respeta el <code class="inline">.prettierrc</code> del proyecto.</li>
+        <li><strong>Plegar con clic</strong>: columna ▾/▸ a la izquierda (también <kbd>za</kbd>). La línea vertical del bloque donde estás sale en naranja.</li>
+        <li><kbd>Enter</kbd> sin sugerencia elegida hace salto de línea: ya no se come el <code class="inline">&gt;</code> de <code class="inline">&lt;h3&gt;</code>.</li>
+        <li>Las etiquetas HTML se cierran solas también en la instalación del alumnado. Si no te pasa, mira <code class="inline">:EntornoInfo</code>.</li>
+        <li><code class="inline">:EntornoInfo</code> comprueba todo con ✓/✗ y dice si está al 100 %.</li>
+        <li><kbd>Espacio</kbd><span class="then">→</span><kbd>t</kbd><span class="then">→</span><kbd>t</kbd> muestra u oculta la consola de abajo (y <kbd>Espacio</kbd><span class="then">→</span><kbd>a</kbd><span class="then">→</span><kbd>a</kbd> el agente, con <code class="inline">--ia</code>) sin cerrar lo que esté corriendo.</li>
+        <li><kbd>Ctrl+a</kbd><span class="then">→</span><kbd>Q</kbd> con cambios sin guardar: respondes a la pregunta y el proyecto se cierra solo.</li>
+        <li>Pantalla de inicio con el zorro animado; <kbd>c</kbd> abre un menú de configuración (tema, iconos, formato).</li>
+        <li>Diez temas, ESLint integrado y archivos <code class="inline">.http</code> que se prueban con <kbd>Espacio</kbd><span class="then">→</span><kbd>r</kbd>.</li>
+      </ul>
       <h3>v1.2 · 15-11-2026</h3>
       <ul>
         <li>En el explorador, <kbd>p</kbd> abre una <strong>vista previa</strong> del archivo sin salir del árbol. Ya no sirve para pegar.</li>
@@ -518,10 +531,12 @@ cd ~/entorno-nvim
           <thead><tr><th>Atajo</th><th>Acción</th></tr></thead>
           <tbody>
             <tr class="row" data-b data-s="ir editor agente terminal panel"><td><kbd>Ctrl+a</kbd><span class="then">→</span><kbd>n</kbd> <span class="then">/</span> <kbd>t</kbd> <span class="then">/</span> <kbd>a</kbd></td><td class="action">Ir al editor / a la terminal / al agente</td></tr>
+            <tr class="row" data-b data-s="consola terminal ocultar mostrar panel abajo"><td><kbd>Espacio</kbd><span class="then">→</span><kbd>t</kbd><span class="then">→</span><kbd>t</kbd></td><td class="action">Mostrar / ocultar la consola de abajo (lo que corre en ella sigue vivo)</td></tr>
+            <tr class="row" data-s="agente ia ocultar mostrar panel"><td><kbd>Espacio</kbd><span class="then">→</span><kbd>a</kbd><span class="then">→</span><kbd>a</kbd></td><td class="action">Mostrar / ocultar el panel del agente (con <code class="inline">--ia</code>)</td></tr>
             <tr class="row" data-b data-s="mover paneles izquierda derecha arriba abajo"><td><kbd>Ctrl+a</kbd><span class="then">→</span><kbd>h/j/k/l</kbd></td><td class="action">Ir al panel de la izquierda / abajo / arriba / derecha</td></tr>
             <tr class="row" data-b data-s="maximizar restaurar zoom panel"><td><kbd>Ctrl+a</kbd><span class="then">→</span><kbd>z</kbd></td><td class="action">Agrandar el panel / dejarlo como estaba</td></tr>
             <tr class="row" data-b data-s="salir desconectar sin cerrar procesos"><td><kbd>Ctrl+a</kbd><span class="then">→</span><kbd>d</kbd></td><td class="action">Salir dejándolo todo abierto (editor, servidor, terminal)</td></tr>
-            <tr class="row" data-b data-s="cerrar proyecto definitivamente confirmar guardar"><td><kbd>Ctrl+a</kbd><span class="then">→</span><kbd>Q</kbd> <span class="then">(confirmar)</span></td><td class="action">Cerrar el proyecto entero. Avisa si hay cambios sin guardar</td></tr>
+            <tr class="row" data-b data-s="cerrar proyecto definitivamente confirmar guardar"><td><kbd>Ctrl+a</kbd><span class="then">→</span><kbd>Q</kbd> <span class="then">(confirmar)</span></td><td class="action">Cerrar el proyecto entero. Si hay cambios sin guardar, Neovim pregunta: <kbd>y</kbd> guarda, <kbd>n</kbd> descarta (y se cierra solo), <kbd>C</kbd> cancela</td></tr>
             <tr class="row" data-b data-s="lazygit git abrir"><td><kbd>Ctrl+a</kbd><span class="then">→</span><kbd>g</kbd></td><td class="action">Abrir LazyGit</td></tr>
             <tr class="row" data-b data-s="ayuda tmux categorias"><td><kbd>Ctrl+a</kbd><span class="then">→</span><kbd>?</kbd></td><td class="action">Ayuda de tmux por categorías</td></tr>
             <tr class="row" data-s="agente popup ventana emergente ia"><td><kbd>Ctrl+a</kbd><span class="then">→</span><kbd>i</kbd></td><td class="action">Abrir el agente de IA en una ventana flotante (con <code class="inline">--ia</code>)</td></tr>
@@ -727,7 +742,7 @@ cd ~/entorno-nvim
           <tbody>
             <tr class="row" data-b data-s="ctrl j snippet expandir elegir plantilla emmet"><td><kbd>Ctrl+j</kbd> <span class="then">(escribiendo)</span></td><td class="action">Expandir el snippet o la abreviatura de Emmet, o abrir el menú de snippets</td></tr>
             <tr class="row" data-b data-s="campo siguiente anterior snippet"><td><kbd>Ctrl+l</kbd> <span class="then">/</span> <kbd>Ctrl+h</kbd></td><td class="action">Saltar al hueco siguiente / anterior del snippet. <kbd>Esc</kbd> termina</td></tr>
-            <tr class="row" data-b data-s="sugerencias tab enter aceptar autocompletado"><td><kbd>Tab</kbd> <span class="then">/</span> <kbd>Enter</kbd></td><td class="action">Recorrer las sugerencias / aceptar la elegida</td></tr>
+            <tr class="row" data-b data-s="sugerencias tab enter aceptar autocompletado"><td><kbd>Tab</kbd> <span class="then">/</span> <kbd>Enter</kbd></td><td class="action">Recorrer las sugerencias / aceptar la elegida (sin ninguna elegida, Enter es salto de línea)</td></tr>
             <tr class="row" data-b data-s="espacio s plantillas lista buscador"><td><kbd>Espacio</kbd><span class="then">→</span><kbd>s</kbd></td><td class="action">Lista de plantillas con buscador: escribe para filtrar y <kbd>Enter</kbd> inserta</td></tr>
             <tr class="row" data-s="autocompletado lsp ctrl espacio"><td><kbd>Ctrl+Espacio</kbd></td><td class="action">Pedir sugerencias si no salen solas</td></tr>
             <tr class="row" data-s="parametros firma funcion ayuda ctrl s"><td><kbd>Ctrl+s</kbd> <span class="then">(escribiendo)</span></td><td class="action">Ver qué parámetros espera la función que estás escribiendo</td></tr>
@@ -777,7 +792,7 @@ cd ~/entorno-nvim
             <tr class="row" data-s="renombrar proyecto variable grn"><td><kbd>grn</kbd></td><td class="action">Renombrar en todo el proyecto (<kbd>Espacio</kbd><span class="then">→</span><kbd>l</kbd><span class="then">→</span><kbd>n</kbd>)</td></tr>
             <tr class="row" data-s="errores del archivo diagnostico"><td><kbd>Espacio</kbd><span class="then">→</span><kbd>l</kbd><span class="then">→</span><kbd>d</kbd></td><td class="action">Errores de todo el archivo</td></tr>
             <tr class="row" data-s="jsdoc documentar funcion"><td><kbd>Espacio</kbd><span class="then">→</span><kbd>l</kbd><span class="then">→</span><kbd>j</kbd></td><td class="action">Documentar la función con JSDoc (o escribe <code class="inline">/**</code> y <kbd>Enter</kbd>)</td></tr>
-            <tr class="row" data-s="pliegue abrir cerrar bloque za"><td><kbd>za</kbd> <span class="then">·</span> <kbd>zM</kbd> <span class="then">/</span> <kbd>zR</kbd></td><td class="action">Plegar o desplegar el bloque · plegar / desplegar todos</td></tr>
+            <tr class="row" data-s="pliegue plegar desplegar clic abrir cerrar bloque za"><td><kbd>za</kbd> <span class="then">·</span> <kbd>zM</kbd> <span class="then">/</span> <kbd>zR</kbd></td><td class="action">Plegar o desplegar el bloque (o clic en ▾/▸ a la izquierda) · plegar / desplegar todos</td></tr>
           </tbody>
         </table>
       </div>
@@ -791,13 +806,15 @@ cd ~/entorno-nvim
         <table>
           <thead><tr><th>Atajo</th><th>Acción</th></tr></thead>
           <tbody>
-            <tr class="row" data-b data-s="guardar formatear"><td><kbd>Espacio</kbd><span class="then">→</span><kbd>w</kbd></td><td class="action">Guardar. Formatea TS, JS, HTML, CSS, JSON y Python; en TS añade los <code class="inline">;</code> que falten</td></tr>
+            <tr class="row" data-b data-s="guardar formatear"><td><kbd>Espacio</kbd><span class="then">→</span><kbd>w</kbd></td><td class="action">Guardar. Formatea TS, JS, HTML, CSS y JSON con Prettier (como VS Code; manda el <code class="inline">.prettierrc</code> del proyecto) y Python con Ruff; en TS añade los <code class="inline">;</code> que falten</td></tr>
             <tr class="row" data-b data-s="ejecutar archivo bash python node typescript terminal"><td><kbd>Espacio</kbd><span class="then">→</span><kbd>r</kbd></td><td class="action">Guardar y ejecutar el archivo (Bash, Python, JS, TS) en la terminal de abajo. En HTML o React te dice cómo verlo</td></tr>
             <tr class="row" data-b data-s="formato al guardar activar desactivar"><td><kbd>Espacio</kbd><span class="then">→</span><kbd>u</kbd><span class="then">→</span><kbd>f</kbd></td><td class="action">Activar / desactivar el formato al guardar</td></tr>
             <tr class="row" data-s="formatear codigo"><td><kbd>Espacio</kbd><span class="then">→</span><kbd>l</kbd><span class="then">→</span><kbd>f</kbd></td><td class="action">Formatear sin guardar</td></tr>
-            <tr class="row" data-s="tema cambiar theme colores"><td><kbd>Espacio</kbd><span class="then">→</span><kbd>u</kbd><span class="then">→</span><kbd>t</kbd></td><td class="action">Cambiar de tema (Catppuccin, Tokyo Night, Kanagawa)</td></tr>
+            <tr class="row" data-s="tema cambiar theme colores"><td><kbd>Espacio</kbd><span class="then">→</span><kbd>u</kbd><span class="then">→</span><kbd>t</kbd></td><td class="action">Cambiar de tema (10: Catppuccin, Tokyo Night, Kanagawa, Gruvbox, Rosé Pine, Everforest, Nightfox, One Dark, VS Code…)</td></tr>
             <tr class="row" data-s="caracteres invisibles espacios tabuladores"><td><kbd>Espacio</kbd><span class="then">→</span><kbd>u</kbd><span class="then">→</span><kbd>l</kbd></td><td class="action">Mostrar / ocultar espacios y tabuladores</td></tr>
             <tr class="row" data-s="dashboard inicio ifl"><td><kbd>:IFL</kbd></td><td class="action">Volver a la pantalla de inicio</td></tr>
+            <tr class="row" data-s="configuracion menu inicio tema iconos formato"><td><kbd>c</kbd> (en el inicio)</td><td class="action">Menú de configuración: tema, iconos, formato al guardar, <code class="inline">:EntornoInfo</code></td></tr>
+            <tr class="row" data-s="comprobar todo info estado instalacion entornoinfo"><td><kbd>:EntornoInfo</kbd></td><td class="action">Comprobar la instalación: ✓/✗ por componente y si está al 100 %</td></tr>
             <tr class="row" data-s="terminal salir modo terminal esc esc"><td><kbd>Esc</kbd> <kbd>Esc</kbd> <span class="then">(en una terminal de Neovim)</span></td><td class="action">Salir del modo terminal</td></tr>
           </tbody>
         </table>
@@ -894,6 +911,7 @@ npm --version</div>
             <tr class="row" data-s="espacio d duplicar no funciona"><td><kbd>Espacio</kbd><span class="then">→</span><kbd>d</kbd> ya no duplica</td><td class="action">Ahora es <kbd>Espacio</kbd><span class="then">→</span><kbd>t</kbd><span class="then">→</span><kbd>d</kbd> (o <kbd>yyp</kbd>)</td></tr>
             <tr class="row" data-s="lazygit no hay repositorio git init espacio gg"><td><kbd>Espacio</kbd><span class="then">→</span><kbd>g</kbd><span class="then">→</span><kbd>g</kbd> dice «Aquí no hay ningún repositorio Git»</td><td class="action">Abre un archivo del proyecto y repite. Si de verdad quieres crear uno: <code class="inline">git init</code></td></tr>
             <tr class="row" data-s="servidor no instalado aviso lsp"><td>Avisa de que falta el servidor de un tipo de archivo</td><td class="action"><code class="inline">./scripts/actualizar.sh</code> instala lo que falte</td></tr>
+            <tr class="row" data-b data-s="etiquetas no se cierran html colores autocierre"><td>No se cierran solas las etiquetas HTML</td><td class="action"><code class="inline">:EntornoInfo</code>; si falta algo (✗), <code class="inline">./scripts/actualizar.sh</code></td></tr>
             <tr class="row" data-s="actualizar falla error reinstalar cero"><td>Algo sigue fallando tras actualizar</td><td class="action"><code class="inline">./scripts/instalar-alumno.sh --comprobar</code> y manda el mensaje al profe. Último recurso: renombrar <code class="inline">~/entorno-nvim</code> a <code class="inline">entorno-nvim.antiguo</code> e instalar de nuevo</td></tr>
           </tbody>
         </table>
@@ -904,7 +922,7 @@ npm --version</div>
   <p id="empty" hidden>No hay nada con esa búsqueda. Prueba con otra palabra («copiar», «carpeta», «error»…).</p>
 
   <footer>
-    Chuleta de clase DWEC (2º DAW) a partir del repositorio <code class="inline">entorno-nvim</code> del profesor Isaías Fernández Lozano, actualizada con los cambios hasta el 15-11-2026 (v1.2.2). No sustituye la documentación oficial ni la ayuda integrada (<kbd>Espacio ?</kbd> / <kbd>F1</kbd> / <kbd>Ctrl+a ?</kbd> / <kbd>g?</kbd>).
+    Chuleta de clase DWEC (2º DAW) a partir del repositorio <code class="inline">entorno-nvim</code> del profesor Isaías Fernández Lozano, actualizada con los cambios hasta el 02-12-2026 (v1.3.4). No sustituye la documentación oficial ni la ayuda integrada (<kbd>Espacio ?</kbd> / <kbd>F1</kbd> / <kbd>Ctrl+a ?</kbd> / <kbd>g?</kbd>).
   </footer>
 
 </div>
